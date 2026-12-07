@@ -3,60 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ГРАДУСНИК — Алкомаркет в Братске | Холодное пиво, сибирский крафт и вино</title>
+  <title>ГРАДУСНИК — Магазин напитков в Братске</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #140a04;
-      --bg-card: rgba(34, 17, 7, 0.78);
-      --bg-card-hover: rgba(48, 24, 10, 0.90);
-      --gold: #f5c242;
-      --gold-soft: #ffe299;
-      --amber: #d97706;
-      --red: #d93829;
-      --cream: #fff8eb;
-      --muted: #d6c2a5;
-      --border: rgba(245, 194, 66, 0.28);
-      --radius: 20px;
+      --bg: #120b06;
+      --surface: #1c120a;
+      --surface-2: #24170d;
+      --amber: #e69d22;
+      --amber-bright: #f6b93b;
+      --red: #c93326;
+      --text: #f5ede0;
+      --muted: #b8a58d;
+      --line: rgba(230, 157, 34, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg-dark);
-      color: var(--cream);
-      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.55;
+      overflow-x: hidden;
     }
 
-    /* Живые пузырьки на фоне */
-    #bubbles-canvas {
+    h1, h2, h3, .font-display {
+      font-family: 'Oswald', Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Тонкая зернистость как на крафтовой бумаге */
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.55;
+      opacity: 0.035;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 6px 6px;
     }
 
-    /* Модалка 18+ */
+    /* Окно 18+ */
     .age-gate {
       position: fixed;
       inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at center, rgba(45, 20, 6, 0.92), rgba(12, 5, 2, 0.98)),
-        url('beer_bg.jpg') center/cover no-repeat;
+      z-index: 1000;
+      background: rgba(12, 7, 3, 0.96);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
     .age-gate.hidden {
       opacity: 0;
@@ -64,92 +67,67 @@
       pointer-events: none;
     }
     .age-box {
-      max-width: 470px;
+      max-width: 420px;
       width: 100%;
-      background: rgba(28, 13, 5, 0.92);
-      border: 2px solid var(--gold);
-      border-radius: 28px;
-      padding: 36px 30px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--red);
+      padding: 36px 28px;
       text-align: center;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.75), 0 0 50px rgba(245, 194, 66, 0.18);
-      backdrop-filter: blur(14px);
     }
     .age-box img {
-      width: 120px;
-      height: 120px;
-      margin-bottom: 14px;
-      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
-    }
-    .age-badge {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 4px 14px;
-      border-radius: 999px;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
+      width: 108px;
+      height: 108px;
+      margin-bottom: 16px;
     }
     .age-box h2 {
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 28px;
       margin-bottom: 10px;
-      color: var(--gold);
+      color: var(--text);
     }
     .age-box p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--muted);
       margin-bottom: 24px;
     }
-    .age-actions {
-      display: flex;
-      flex-direction: column;
+    .age-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    /* Кнопки */
+    /* Кнопки — строгие, без мыльного свечения */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 15px 28px;
-      border-radius: 14px;
-      font-weight: 800;
+      padding: 13px 24px;
+      font-family: 'Oswald', sans-serif;
       font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #ffd45c 0%, #f59e0b 100%);
-      color: #1c0c03;
-      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.35);
+    .btn-amber {
+      background: var(--amber);
+      color: #160c04;
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(245, 158, 11, 0.55);
+    .btn-amber:hover {
+      background: var(--amber-bright);
     }
-    .btn-red {
-      background: linear-gradient(135deg, #e63e2e 0%, #b91c1c 100%);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(217, 56, 41, 0.35);
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(245, 237, 224, 0.3);
     }
-    .btn-red:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(217, 56, 41, 0.55);
-    }
-    .btn-outline {
-      background: rgba(255, 248, 235, 0.06);
-      color: var(--cream);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover {
-      background: rgba(245, 194, 66, 0.14);
-      border-color: var(--gold);
-      transform: translateY(-2px);
+    .btn-ghost:hover {
+      border-color: var(--amber);
+      color: var(--amber);
     }
 
     /* Шапка */
@@ -157,937 +135,666 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(20, 10, 4, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(18, 11, 6, 0.94);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-wrap {
-      max-width: 1180px;
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 0 20px;
+    }
+    .nav-bar {
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--cream);
+      color: var(--text);
     }
     .brand img {
-      width: 48px;
-      height: 48px;
-      transition: transform 0.3s ease;
+      width: 44px;
+      height: 44px;
     }
-    .brand:hover img { transform: rotate(-6deg) scale(1.06); }
-    .brand-title {
-      font-weight: 900;
-      font-size: 20px;
-      letter-spacing: 1px;
-      color: var(--gold);
-      line-height: 1.1;
+    .brand-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      line-height: 1;
     }
-    .brand-sub {
+    .brand-city {
       font-size: 11px;
       color: var(--muted);
-      letter-spacing: 0.4px;
+      margin-top: 2px;
     }
     nav {
       display: flex;
-      align-items: center;
-      gap: 24px;
+      gap: 28px;
     }
     nav a {
-      color: var(--cream);
+      color: var(--muted);
       text-decoration: none;
       font-size: 14px;
-      font-weight: 600;
-      opacity: 0.88;
-      transition: color 0.2s, opacity 0.2s;
+      font-weight: 500;
+      transition: color 0.15s;
     }
-    nav a:hover { color: var(--gold); opacity: 1; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 194, 66, 0.12);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
+    nav a:hover { color: var(--text); }
+    .hours-badge {
+      font-size: 13px;
+      color: var(--amber-bright);
       font-weight: 600;
-      color: var(--gold-soft);
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
+      white-space: nowrap;
     }
 
-    /* Общие контейнеры */
-    section {
+    /* Первый экран с пивным фоном */
+    .hero {
       position: relative;
       z-index: 2;
-      padding: 84px 20px;
-    }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-    .sec-kicker {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .sec-title {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .sec-sub {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 650px;
-      margin-bottom: 42px;
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      padding: 64px 20px 80px;
+      padding: 88px 0 96px;
       background:
-        linear-gradient(180deg, rgba(20, 10, 4, 0.35) 0%, rgba(20, 10, 4, 0.62) 55%, #140a04 100%),
+        linear-gradient(95deg, rgba(18, 11, 6, 0.92) 0%, rgba(18, 11, 6, 0.72) 55%, rgba(18, 11, 6, 0.45) 100%),
+        linear-gradient(180deg, rgba(18, 11, 6, 0.15) 0%, rgba(18, 11, 6, 0.35) 65%, #120b06 100%),
         url('beer_bg.jpg') center top / cover no-repeat;
+      border-bottom: 1px solid var(--line);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 48px;
       align-items: center;
     }
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(20, 10, 4, 0.72);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 7px 16px;
-      border-radius: 999px;
+    .hero-addr {
       font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      backdrop-filter: blur(8px);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(42px, 6.2vw, 72px);
-      font-weight: 900;
-      line-height: 1.03;
-      letter-spacing: -1px;
-      margin-bottom: 18px;
-      text-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+      font-size: clamp(46px, 6.5vw, 76px);
+      line-height: 0.98;
+      margin-bottom: 20px;
+      color: var(--text);
     }
     .hero h1 span {
-      color: var(--gold);
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-weight: 700;
+      color: var(--amber);
     }
-    .hero-desc {
-      font-size: 18px;
-      color: #fff3dc;
-      max-width: 560px;
+    .hero-lead {
+      font-size: 17px;
+      color: #e4d7c5;
+      max-width: 520px;
       margin-bottom: 30px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
     }
-    .hero-btns {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 34px;
+      gap: 12px;
+      margin-bottom: 40px;
     }
-    .hero-stats {
+    .hero-facts {
       display: flex;
       flex-wrap: wrap;
-      gap: 28px;
+      gap: 32px;
       padding-top: 22px;
-      border-top: 1px solid rgba(255, 248, 235, 0.2);
+      border-top: 1px solid rgba(245, 237, 224, 0.16);
     }
-    .h-stat strong {
+    .fact b {
       display: block;
+      font-family: 'Oswald', sans-serif;
       font-size: 24px;
-      font-weight: 900;
-      color: var(--gold);
+      color: var(--amber);
+      font-weight: 600;
     }
-    .h-stat span {
+    .fact span {
       font-size: 13px;
       color: var(--muted);
     }
-
-    .hero-logo-card {
-      position: relative;
+    .hero-logo-wrap {
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      background: rgba(24, 11, 4, 0.62);
-      border: 2px solid rgba(245, 194, 66, 0.45);
-      border-radius: 32px;
-      padding: 36px 28px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 70px rgba(245, 158, 11, 0.22);
-      text-align: center;
     }
-    .hero-logo-card img {
-      width: min(310px, 75vw);
+    .hero-logo-wrap img {
+      width: min(330px, 78vw);
       height: auto;
-      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
-      animation: floatLogo 4.5s ease-in-out infinite;
-    }
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    .cold-badge {
-      margin-top: 18px;
-      background: rgba(217, 56, 41, 0.92);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(217, 56, 41, 0.45);
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.7));
     }
 
-    /* ИНТЕРАКТИВНЫЙ ГРАДУСНИК НАСТРОЕНИЯ */
-    .thermo-section {
-      background: radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.14), transparent 55%), #190c05;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* Секции */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 76px 0;
     }
-    .thermo-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: 36px;
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.05;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 440px;
+    }
+
+    /* Витрина в стиле барного прайс-листа */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--amber); }
+    .tab-btn.active {
+      background: var(--amber);
+      color: #160c04;
+      border-color: var(--amber);
+    }
+
+    .menu-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 36px;
-      align-items: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 36px;
     }
-    .thermo-meter-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .menu-item {
+      padding: 18px 0;
+      border-bottom: 1px dashed rgba(230, 157, 34, 0.22);
     }
-    .deg-readout {
+    .menu-row {
       display: flex;
+      justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 16px;
+      margin-bottom: 6px;
     }
-    .deg-num {
-      font-size: 56px;
-      font-weight: 900;
-      color: var(--gold);
-      line-height: 1;
+    .menu-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
     }
-    .deg-label {
-      font-size: 15px;
+    .menu-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
       font-weight: 700;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .menu-meta {
+      font-size: 12.5px;
+      color: var(--amber-bright);
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+    .menu-desc {
+      font-size: 14px;
       color: var(--muted);
     }
-    input[type="range"].thermo-slider {
+
+    /* Подбор по градусу — лаконичный блок */
+    .picker-sec {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .deg-display {
+      font-family: 'Oswald', sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .deg-caption {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    input[type="range"].deg-slider {
       -webkit-appearance: none;
       width: 100%;
-      height: 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #facc15 0%, #f59e0b 45%, #dc2626 100%);
+      height: 8px;
+      background: #362213;
+      border-radius: 2px;
       outline: none;
       cursor: pointer;
     }
-    input[type="range"].thermo-slider::-webkit-slider-thumb {
+    input[type="range"].deg-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #fff8eb;
-      border: 4px solid var(--red);
-      box-shadow: 0 0 18px rgba(245, 194, 66, 0.8);
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--red);
+      border: 2px solid var(--text);
       cursor: pointer;
     }
-    .thermo-scale {
+    .deg-ticks {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
+      margin-top: 10px;
+      font-size: 12px;
       color: var(--muted);
+    }
+    .picker-out {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--amber);
+      padding: 26px 28px;
+    }
+    .picker-out small {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 8px;
       font-weight: 600;
     }
-    .thermo-result {
-      background: rgba(15, 7, 3, 0.72);
-      border: 1px solid rgba(245, 194, 66, 0.35);
-      border-radius: 20px;
-      padding: 26px;
-    }
-    .thermo-pill {
-      display: inline-block;
-      background: rgba(245, 194, 66, 0.16);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .thermo-result h3 {
+    .picker-out h3 {
       font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--cream);
+      margin-bottom: 10px;
     }
-    .thermo-result p {
+    .picker-out p {
       font-size: 14.5px;
       color: var(--muted);
       margin-bottom: 16px;
     }
-    .thermo-pair {
+    .picker-foot {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(245, 194, 66, 0.3);
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
       font-size: 14px;
     }
-    .thermo-price {
+    .picker-foot strong {
+      font-family: 'Oswald', sans-serif;
       font-size: 20px;
-      font-weight: 900;
-      color: var(--gold);
+      color: var(--amber);
     }
 
-    /* ВИТРИНА */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .filter-btn {
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: rgba(34, 17, 7, 0.65);
-      color: var(--cream);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--gold);
-      color: #1c0c03;
-      border-color: var(--gold);
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 22px;
-    }
-    .prod-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    }
-    .prod-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      background: var(--bg-card-hover);
-    }
-    .prod-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .prod-emoji {
-      font-size: 34px;
-      line-height: 1;
-    }
-    .prod-tag {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(217, 56, 41, 0.22);
-      border: 1px solid rgba(217, 56, 41, 0.55);
-      color: #ffb4ab;
-      text-transform: uppercase;
-    }
-    .prod-tag.gold {
-      background: rgba(245, 194, 66, 0.16);
-      border-color: rgba(245, 194, 66, 0.5);
-      color: var(--gold);
-    }
-    .prod-card h3 {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .prod-meta {
-      font-size: 12.5px;
-      color: var(--gold-soft);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-    .prod-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .prod-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 248, 235, 0.1);
-    }
-    .prod-price {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-    .prod-save {
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--cream);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .prod-save:hover, .prod-save.saved {
-      background: var(--gold);
-      color: #1c0c03;
-      border-color: var(--gold);
-    }
-
-    /* ПРЕИМУЩЕСТВА */
-    .feat-grid {
+    /* О магазине — 4 колонки без лишнего декора */
+    .about-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
-    .feat-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 22px;
+    .about-col {
+      padding-top: 16px;
+      border-top: 2px solid var(--amber);
     }
-    .feat-num {
-      font-size: 32px;
-      font-weight: 900;
-      color: var(--gold);
+    .about-col b {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .about-col h3 {
+      font-size: 16px;
+      color: var(--amber);
       margin-bottom: 8px;
     }
-    .feat-card h3 {
-      font-size: 16.5px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .feat-card p {
-      font-size: 13.5px;
+    .about-col p {
+      font-size: 14px;
       color: var(--muted);
     }
 
-    /* КОНТАКТЫ */
-    .contact-card {
-      background:
-        linear-gradient(135deg, rgba(34, 17, 7, 0.92), rgba(20, 10, 4, 0.96)),
-        url('beer_bg.jpg') center/cover;
-      border: 2px solid var(--gold);
-      border-radius: 28px;
-      padding: 42px;
+    /* Контакты */
+    .contacts-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 40px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.3fr 0.7fr;
       gap: 32px;
       align-items: center;
     }
-    .contact-list {
+    .info-rows {
+      margin: 20px 0 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin: 22px 0 28px;
-      font-size: 16px;
+      gap: 12px;
+      font-size: 15.5px;
     }
-    .contact-list strong { color: var(--gold); }
+    .info-rows span { color: var(--muted); }
+    .info-rows strong { color: var(--text); font-weight: 600; }
 
     footer {
       position: relative;
       z-index: 2;
-      border-top: 1px solid var(--border);
-      padding: 28px 20px 38px;
+      border-top: 1px solid var(--line);
+      padding: 26px 20px 36px;
       text-align: center;
-      color: var(--muted);
       font-size: 12.5px;
-      background: #0e0602;
+      color: var(--muted);
+      background: #0c0703;
     }
-    .warning-18 {
-      max-width: 820px;
-      margin: 10px auto 0;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: rgba(255, 248, 235, 0.65);
+    .warn {
+      margin-top: 8px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: rgba(245, 237, 224, 0.55);
     }
 
-    /* Плавающая заметка */
-    .note-toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 60;
-      background: rgba(28, 13, 5, 0.95);
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 14px 20px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
-      font-size: 13.5px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-    }
-    .note-toast.show { display: flex; }
-
-    @media (max-width: 920px) {
-      .hero-grid, .thermo-card, .contact-card { grid-template-columns: 1fr; }
-      .feat-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 880px) {
+      .hero-grid, .menu-grid, .picker-grid, .contacts-box { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr 1fr; }
       nav { display: none; }
     }
-    @media (max-width: 560px) {
-      .feat-grid { grid-template-columns: 1fr; }
-      .hero-logo-card { padding: 24px 18px; }
+    @media (max-width: 520px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .contacts-box { padding: 26px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Анимация пузырьков пива -->
-  <canvas id="bubbles-canvas"></canvas>
-
-  <!-- Модальное окно 18+ -->
+  <!-- Проверка 18+ -->
   <div class="age-gate" id="ageGate">
     <div class="age-box">
-      <img src="logo.png" alt="Логотип Градусник" />
-      <div class="age-badge">ТОЛЬКО 18+</div>
-      <h2>Вам уже исполнилось 18 лет?</h2>
+      <img src="logo.png" alt="Градусник" />
+      <h2>Вам уже есть 18 лет?</h2>
       <p>
-        Сайт носит информационный характер и рассказывает об ассортименте алкомаркета
-        «Градусник» в г. Братске. Онлайн-продажа и доставка алкоголя не осуществляются.
+        Сайт магазина напитков «Градусник» в Братске. Онлайн-продажа и доставка алкоголя
+        не ведутся — вся продукция продаётся только в магазине по паспорту.
       </p>
-      <div class="age-actions">
-        <button class="btn btn-primary" onclick="closeAgeGate()">Да, мне уже есть 18 — войти</button>
-        <a class="btn btn-outline" href="https://ya.ru">Нет, покинуть сайт</a>
+      <div class="age-btns">
+        <button class="btn btn-amber" onclick="document.getElementById('ageGate').classList.add('hidden')">Да, мне 18+</button>
+        <a class="btn btn-ghost" href="https://ya.ru">Выйти</a>
       </div>
     </div>
   </div>
 
   <!-- Шапка -->
   <header>
-    <div class="nav-wrap">
+    <div class="wrap nav-bar">
       <a class="brand" href="#top">
         <img src="logo.png" alt="Градусник" />
         <div>
-          <div class="brand-title">ГРАДУСНИК</div>
-          <div class="brand-sub">Алкомаркет · г. Братск</div>
+          <div class="brand-name">ГРАДУСНИК</div>
+          <div class="brand-city">Братск · ул. Депутатская, 17</div>
         </div>
       </a>
       <nav>
-        <a href="#thermo">Градусник настроения</a>
         <a href="#catalog">Витрина и цены</a>
-        <a href="#why">Почему мы</a>
-        <a href="#contacts">Как найти</a>
+        <a href="#picker">Подобрать по градусу</a>
+        <a href="#about">О магазине</a>
+        <a href="#contacts">Адрес</a>
       </nav>
-      <div class="status-pill" id="openStatus">
-        <span class="status-dot" id="statusDot"></span>
-        <span id="statusText">Открыто до 21:00</span>
-      </div>
+      <div class="hours-badge" id="hoursStatus">Ежедневно 09:00–21:00</div>
     </div>
   </header>
 
   <!-- Первый экран -->
   <section class="hero" id="top">
-    <div class="container hero-grid">
+    <div class="wrap hero-grid">
       <div>
-        <div class="hero-tag">🍺 г. Братск · ул. Депутатская, 17 · 1-я линия</div>
-        <h1>Держим <span>правильный</span> градус!</h1>
-        <p class="hero-desc">
-          Ледяное пиво из четырёх витрин Polair, редкий сибирский крафт, достойная винотека
-          и честные закуски. Просторный зал 125 м² и две кассы — никаких пятничных очередей.
+        <div class="hero-addr">г. Братск · 10-й микрорайон · ул. Депутатская, 17</div>
+        <h1>Холодное пиво и <span>честный градус</span></h1>
+        <p class="hero-lead">
+          Просторный алкомаркет на первой линии в центре Братска. Четыре холодильных шкафа
+          Polair с ледяным пивом, сибирский крафт, приличная полка с вином и нормальные
+          закуски. Работают две кассы — без пятничных очередей.
         </p>
-        <div class="hero-btns">
-          <a href="#catalog" class="btn btn-primary">Смотреть витрину и цены</a>
-          <a href="#contacts" class="btn btn-red">Как нас найти</a>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-amber">Посмотреть цены</a>
+          <a href="#contacts" class="btn btn-ghost">Как доехать</a>
         </div>
-        <div class="hero-stats">
-          <div class="h-stat"><strong>700+</strong><span>позиций на полках</span></div>
-          <div class="h-stat"><strong>+4 °C</strong><span>в холодильниках</span></div>
-          <div class="h-stat"><strong>2–3 мин</strong><span>от входа до кассы</span></div>
+        <div class="hero-facts">
+          <div class="fact"><b>700+</b><span>наименований в зале</span></div>
+          <div class="fact"><b>+4 °C</b><span>температура в витринах</span></div>
+          <div class="fact"><b>09:00–21:00</b><span>без выходных</span></div>
         </div>
       </div>
-
-      <div class="hero-logo-card">
+      <div class="hero-logo-wrap">
         <img src="logo.png" alt="Алкомаркет Градусник" />
-        <div class="cold-badge">❄️ Всегда холодное пиво и сибирский крафт</div>
       </div>
     </div>
   </section>
 
-  <!-- Интерактивный Градусник настроения -->
-  <section class="thermo-section" id="thermo">
-    <div class="container">
-      <span class="sec-kicker">Фирменная фишка</span>
-      <h2 class="sec-title">Градусник твоего вечера</h2>
-      <p class="sec-sub">
-        Подвинь ползунок и выбери нужный градус — подскажем идеальный напиток и закуску,
-        которые прямо сейчас ждут тебя на полках в «Градуснике».
-      </p>
-
-      <div class="thermo-card">
-        <div class="thermo-meter-wrap">
-          <div class="deg-readout">
-            <span class="deg-num" id="degNum">5°</span>
-            <span class="deg-label" id="degMood">Лёгкий вечер после работы</span>
-          </div>
-          <input type="range" min="1" max="4" value="1" step="1" class="thermo-slider" id="thermoSlider" />
-          <div class="thermo-scale">
-            <span>4,5–6° Пиво / Крафт</span>
-            <span>11–14° Вино</span>
-            <span>20–35° Настойки</span>
-            <span>40°+ Крепкое</span>
-          </div>
-        </div>
-
-        <div class="thermo-result" id="thermoResult">
-          <span class="thermo-pill" id="resTag">Холодное из Polair</span>
-          <h3 id="resTitle">Сибирский крафтовый IPA + вяленое мясо</h3>
-          <p id="resDesc">
-            Холодный хмелевой эль от локальных пивоварен Иркутска и Томска. Идеально
-            освежает после рабочей смены, а мясные чипсы и сыр косичка лежат на соседней полке.
-          </p>
-          <div class="thermo-pair">
-            <span id="resPair">Пара: крафт 0,5 л + сырные/мясные снеки</span>
-            <span class="thermo-price" id="resPrice">от 310 ₽ за сет</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Витрина и цены -->
+  <!-- Витрина / Прайс-лист -->
   <section id="catalog">
-    <div class="container">
-      <span class="sec-kicker">Загляни на полки</span>
-      <h2 class="sec-title">Витрина и реальные цены</h2>
-      <p class="sec-sub">
-        100% оригинальная продукция через ЕГАИС и «Честный ЗНАК», честные цены с учётом МРЦ 2026 года.
-      </p>
-
-      <div class="filters">
-        <button class="filter-btn active" data-cat="all">Всё сразу</button>
-        <button class="filter-btn" data-cat="beer">🍺 Пиво и крафт</button>
-        <button class="filter-btn" data-cat="wine">🍷 Винотека</button>
-        <button class="filter-btn" data-cat="strong">🥃 Крепкий алкоголь</button>
-        <button class="filter-btn" data-cat="snacks">🧀 Закуски и напитки</button>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что стоит на полках</h2>
+        <p>Ориентировочные цены в зале на 2026 год. Весь крепкий алкоголь проходит поштучно через ЕГАИС и не ниже МРЦ.</p>
       </div>
 
-      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="tabs">
+        <button class="tab-btn active" data-cat="all">Весь прайс</button>
+        <button class="tab-btn" data-cat="beer">Пиво и крафт</button>
+        <button class="tab-btn" data-cat="wine">Вино и игристое</button>
+        <button class="tab-btn" data-cat="strong">Крепкий алкоголь</button>
+        <button class="tab-btn" data-cat="snacks">Закуски и напитки</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
     </div>
   </section>
 
-  <!-- Почему Градусник -->
-  <section id="why" style="padding-top: 20px;">
-    <div class="container">
-      <span class="sec-kicker">Комфорт без переплат</span>
-      <h2 class="sec-title">Почему в «Градусник» хочется вернуться</h2>
-      <p class="sec-sub">
-        Мы убрали всё, что раздражает в обычных сетевых магазинах: тесноту, очереди и тёплое пиво.
-      </p>
-      <div class="feat-grid">
-        <div class="feat-card">
-          <div class="feat-num">125 м²</div>
+  <!-- Подбор по градусу -->
+  <section class="picker-sec" id="picker">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Градусник вечера</h2>
+        <p>Двигай ползунок — покажем, что лучше взять сегодня и какая закуска подойдёт в пару.</p>
+      </div>
+
+      <div class="picker-grid">
+        <div>
+          <div class="deg-display" id="degVal">5°</div>
+          <div class="deg-caption" id="degSub">Спокойный вечер после работы</div>
+          <input type="range" min="1" max="4" value="1" step="1" class="deg-slider" id="degSlider" />
+          <div class="deg-ticks">
+            <span>5° Пиво</span>
+            <span>12° Вино</span>
+            <span>28° Настойки</span>
+            <span>40° Крепкое</span>
+          </div>
+        </div>
+
+        <div class="picker-out">
+          <small id="outLabel">Из холодильника Polair</small>
+          <h3 id="outTitle">Сибирский крафтовый IPA + вяленое мясо</h3>
+          <p id="outText">
+            Охлаждённый хмелевой эль от пивоварен Иркутска и Томска. Мясные чипсы, сушёная
+            рыба и копчёный сыр лежат прямо на соседнем стеллаже.
+          </p>
+          <div class="picker-foot">
+            <span id="outPair">Крафт 0,5 л + закуска на выбор</span>
+            <strong id="outPrice">от 310 ₽</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О магазине -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Почему заходят к нам</h2>
+        <p>Без тесных проходов, коробок под ногами и тёплого пива.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-col">
+          <b>125 м²</b>
           <h3>Просторный зал</h3>
-          <p>Широкие проходы, светлый интерьер и парковка прямо у входа на ул. Депутатской, 17.</p>
+          <p>Широкие проходы, светлый зал и удобная парковка прямо перед входом на Депутатской.</p>
         </div>
-        <div class="feat-card">
-          <div class="feat-num">4 шкафа</div>
-          <h3>Всегда ледяное</h3>
-          <p>Четыре больших холодильника Polair держат идеальные +4 °C даже в жаркий сибирский июль.</p>
+        <div class="about-col">
+          <b>4 шкафа</b>
+          <h3>Всегда холодное</h3>
+          <p>Четыре витрины Polair на 500 литров держат пиво и сидр холодными даже летом.</p>
         </div>
-        <div class="feat-card">
-          <div class="feat-num">2 кассы</div>
+        <div class="about-col">
+          <b>2 кассы</b>
           <h3>Без очередей</h3>
-          <p>В вечерний час пик работают сразу две кассы — зашёл, взял и ушёл за 2–3 минуты.</p>
+          <p>В пятницу вечером работают сразу две кассы — зашёл, взял и ушёл за пару минут.</p>
         </div>
-        <div class="feat-card">
-          <div class="feat-num">100%</div>
-          <h3>Честный оригинал</h3>
-          <p>Прямые лицензированные поставщики, каждая бутылка проверяется через ЕГАИС.</p>
+        <div class="about-col">
+          <b>3–5%</b>
+          <h3>Бонусы по номеру</h3>
+          <p>На кассе копятся бонусы с каждой покупки по номеру телефона, плюс скидка в день рождения.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Контакты -->
-  <section id="contacts">
-    <div class="container">
-      <div class="contact-card">
+  <section id="contacts" style="padding-top: 10px;">
+    <div class="wrap">
+      <div class="contacts-box">
         <div>
-          <span class="sec-kicker">Ждём в гости</span>
-          <h2 class="sec-title">Заходи в «Градусник» сегодня</h2>
-          <div class="contact-list">
-            <div>📍 <strong>Адрес:</strong> г. Братск, Центральный район, 10-й мкр., ул. Депутатская, д. 17</div>
-            <div>🕘 <strong>Режим работы:</strong> ежедневно с 09:00 до 21:00 без выходных</div>
-            <div>🚌 <strong>Ориентиры:</strong> первая линия, парковка, рядом остановки «ЦБК» и «Администрация»</div>
+          <h2 style="font-size: 36px;">Ждём в «Градуснике»</h2>
+          <div class="info-rows">
+            <div><span>Адрес: </span><strong>г. Братск, Центральный район, 10-й мкр., ул. Депутатская, д. 17</strong></div>
+            <div><span>Время работы: </span><strong>ежедневно с 09:00 до 21:00</strong></div>
+            <div><span>Как найти: </span><strong>первая линия, парковка у входа, рядом остановки «ЦБК» и «Администрация»</strong></div>
           </div>
-          <div class="hero-btns" style="margin-bottom:0;">
-            <a class="btn btn-primary" target="_blank" href="https://2gis.ru/bratsk/search/%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2017">Открыть в 2ГИС</a>
-            <a class="btn btn-outline" target="_blank" href="https://yandex.ru/maps/?text=Братск,%20улица%20Депутатская,%2017">Яндекс.Карты</a>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="btn btn-amber" target="_blank" href="https://2gis.ru/bratsk/search/%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2017">Открыть в 2ГИС</a>
+            <a class="btn btn-ghost" target="_blank" href="https://yandex.ru/maps/?text=Братск,%20улица%20Депутатская,%2017">Яндекс.Карты</a>
           </div>
         </div>
         <div style="text-align:center;">
-          <img src="logo.png" alt="Градусник" style="width:220px; max-width:100%; filter:drop-shadow(0 14px 28px rgba(0,0,0,0.6));" />
+          <img src="logo.png" alt="Градусник" style="width:200px; max-width:100%;" />
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div>© 2026 ООО «Градусник», г. Братск. Учебный рекламный проект по дисциплине «Финансовая грамотность».</div>
-    <div class="warning-18">
-      Чрезмерное употребление алкоголя вредит вашему здоровью. Продажа алкогольной продукции лицам до 18 лет запрещена.
-    </div>
+    <div>ООО «Градусник» · г. Братск, ул. Депутатская, д. 17</div>
+    <div class="warn">Чрезмерное употребление алкоголя вредит вашему здоровью. Продажа лицам до 18 лет запрещена.</div>
   </footer>
 
-  <!-- Всплывающая заметка -->
-  <div class="note-toast" id="noteToast">
-    <span id="noteText">Отложено в заметку: 0</span>
-    <button class="prod-save" onclick="clearSaved()" style="padding:4px 10px;">Очистить</button>
-  </div>
-
   <script>
-    // 1. Закрытие модалки 18+
-    function closeAgeGate() {
-      document.getElementById('ageGate').classList.add('hidden');
-    }
-
-    // 2. Статус "Открыто / Закрыто" по времени 09:00–21:00
-    (function updateOpenStatus() {
+    // Статус по времени работы
+    (function () {
       const h = new Date().getHours();
-      const dot = document.getElementById('statusDot');
-      const txt = document.getElementById('statusText');
-      if (h >= 9 && h < 21) {
-        dot.style.background = '#22c55e';
-        dot.style.boxShadow = '0 0 10px #22c55e';
-        txt.textContent = 'Открыто сегодня до 21:00';
-      } else {
-        dot.style.background = '#f59e0b';
-        dot.style.boxShadow = '0 0 10px #f59e0b';
-        txt.textContent = 'Откроемся в 09:00';
-      }
+      const el = document.getElementById('hoursStatus');
+      el.textContent = (h >= 9 && h < 21) ? 'Открыто сегодня до 21:00' : 'Откроемся завтра в 09:00';
     })();
 
-    // 3. Интерактивный "Градусник настроения"
-    const thermoData = {
-      1: {
-        deg: '5°',
-        mood: 'Лёгкий вечер после работы',
-        tag: 'Холодное из Polair (+4 °C)',
-        title: 'Сибирский крафтовый IPA + вяленое мясо',
-        desc: 'Ароматный хмелевой эль от локальных пивоварен Иркутска и Томска. Освежает с первого глотка, а мясные чипсы и копчёный сыр уже лежат рядом.',
-        pair: 'Пара: крафт 0,5 л + мясные/сырные снеки',
-        price: 'от 310 ₽ за сет'
-      },
-      2: {
-        deg: '12°',
-        mood: 'Ужин вдвоём или поход в гости',
-        tag: 'Выбор винотеки',
-        title: 'Грузинское сухое вино + твёрдый сыр',
-        desc: 'Насыщенное красное или освежающее белое вино 0,75 л. Продавцы подскажут бутылку точно под мясо, рыбу или десерт.',
-        pair: 'Пара: вино 0,75 л + выдержанный сыр и оливки',
-        price: 'от 690 ₽ за сет'
-      },
-      3: {
-        deg: '28°',
-        mood: 'Тёплая компания друзей',
-        tag: 'Сибирский характер',
-        title: 'Ягодная настойка на кедровом орехе',
-        desc: 'Мягкий насыщенный вкус таёжных ягод и специй — отлично пьётся охлаждённой или в коктейле с тоником и льдом.',
-        pair: 'Пара: настойка 0,5 л + тоник и тёмный шоколад',
-        price: 'от 580 ₽ за сет'
-      },
-      4: {
-        deg: '40°',
-        mood: 'Большой праздник или подарок',
-        tag: 'Премиум-полка · МРЦ 2026',
-        title: 'Выдержанный коньяк или виски + горький шоколад',
-        desc: 'Классика с выдержкой от 3 лет, проверенная по каждой акцизной марке через ЕГАИС. Поможем собрать подарочный набор.',
-        pair: 'Пара: коньяк/виски 0,5 л + горький шоколад',
-        price: 'от 890 ₽ за сет'
-      }
-    };
-
-    const slider = document.getElementById('thermoSlider');
-    slider.addEventListener('input', () => {
-      const d = thermoData[slider.value];
-      document.getElementById('degNum').textContent = d.deg;
-      document.getElementById('degMood').textContent = d.mood;
-      document.getElementById('resTag').textContent = d.tag;
-      document.getElementById('resTitle').textContent = d.title;
-      document.getElementById('resDesc').textContent = d.desc;
-      document.getElementById('resPair').textContent = d.pair;
-      document.getElementById('resPrice').textContent = d.price;
-    });
-
-    // 4. Каталог товаров с фильтрацией
-    const products = [
-      { id: 1, cat: 'beer', emoji: '🍺', tag: 'Сибирский крафт', tagGold: true, name: 'Крафтовый IPA / APA', meta: '0,5 л · 5,5% · +4 °C', desc: 'Свежий хмелевой вкус от пивоварен Иркутска, Томска и Красноярска.', price: 'от 190 ₽' },
-      { id: 2, cat: 'beer', emoji: '🍻', tag: 'Хит недели', tagGold: false, name: 'Светлый лагер классический', meta: '0,45–0,5 л · 4,5% · +4 °C', desc: 'Всегда охлаждён в четырёх витринах Polair. Легко пьётся.', price: 'от 85 ₽' },
-      { id: 3, cat: 'beer', emoji: '🍏', tag: 'Освежает', tagGold: true, name: 'Яблочный и грушевый сидр', meta: '0,5 л · 4,7% · натуральный', desc: 'Лёгкий фруктовый сидр и медовуха для тёплой компании.', price: 'от 130 ₽' },
-      { id: 4, cat: 'wine', emoji: '🍷', tag: 'Винотека', tagGold: true, name: 'Тихое вино (РФ, Грузия, Чили)', meta: '0,75 л · 11–13%', desc: 'Сухие и полусладкие вина, тщательно отобранные под разный бюджет.', price: 'от 450 ₽' },
-      { id: 5, cat: 'wine', emoji: '🥂', tag: 'К празднику', tagGold: false, name: 'Игристое вино Брют / П/сл', meta: '0,75 л · 11,5% · охлаждённое', desc: 'Российские и импортные игристые — всегда держим часть в холоде.', price: 'от 420 ₽' },
-      { id: 6, cat: 'strong', emoji: '🧊', tag: 'МРЦ 2026', tagGold: true, name: 'Водка классическая и на кедре', meta: '0,5 л · 40% · ЕГАИС', desc: 'От проверенной классики по МРЦ 409 ₽ до премиальных марок.', price: 'от 409 ₽' },
-      { id: 7, cat: 'strong', emoji: '🥃', tag: 'В подарок', tagGold: false, name: 'Коньяк и выдержанный виски', meta: '0,5 л · 40% · выдержка 3+ года', desc: 'Благородные напитки для торжества и подарка, 100% оригинал.', price: 'от 755 ₽' },
-      { id: 8, cat: 'snacks', emoji: '🧀', tag: 'Идеально в пару', tagGold: true, name: 'Сыры, сушёная рыба и мясные снеки', meta: '50–150 г · свежее поступление', desc: 'Всё для идеальной закуски прямо рядом с пивными и винными полками.', price: 'от 120 ₽' },
+    // Прайс-лист
+    const items = [
+      { cat: 'beer', name: 'Светлый лагер (Россия / импорт)', meta: '0,45–0,5 л · 4,5% · охлаждённое', desc: 'Классическое светлое пиво, всегда стоит в холодильниках Polair.', price: 'от 85 ₽' },
+      { cat: 'beer', name: 'Сибирский крафт IPA / APA', meta: '0,5 л · 5,5% · Иркутск, Томск, Красноярск', desc: 'Плотный хмелевой вкус от локальных пивоварен, которого нет в обычных сетях.', price: 'от 190 ₽' },
+      { cat: 'beer', name: 'Сидр и медовуха', meta: '0,5 л · 4,7%', desc: 'Яблочный, грушевый и ягодный сидр, медовуха в стекле и банке.', price: 'от 130 ₽' },
+      { cat: 'wine', name: 'Вино тихое (Россия, Грузия, Чили)', meta: '0,75 л · 11–13%', desc: 'Сухие и полусладкие красные и белые вина на каждый день и в гости.', price: 'от 450 ₽' },
+      { cat: 'wine', name: 'Игристое вино Брют / Полусладкое', meta: '0,75 л · 11,5%', desc: 'Российские и импортные игристые, часть позиций всегда в холоде.', price: 'от 420 ₽' },
+      { cat: 'strong', name: 'Водка классическая и на кедре', meta: '0,5 л · 40% · ЕГАИС · МРЦ 2026', desc: 'От базовых марок по минимальной цене 409 ₽ до премиального сегмента.', price: 'от 409 ₽' },
+      { cat: 'strong', name: 'Коньяк и выдержанный виски', meta: '0,5 л · 40% · выдержка от 3 лет', desc: 'Проверенные марки для праздника и в подарок, 100% оригинал.', price: 'от 755 ₽' },
+      { cat: 'strong', name: 'Бренди и сибирские настойки', meta: '0,5 л · 28–40%', desc: 'Ягодные, травяные и кедровые настойки, бренди от 605 ₽.', price: 'от 420 ₽' },
+      { cat: 'snacks', name: 'Сыры, сушёная рыба и мясные чипсы', meta: '50–150 г', desc: 'Свежие закуски к пиву и вину, выложены прямо рядом с напитками.', price: 'от 120 ₽' },
+      { cat: 'snacks', name: 'Вода, соки, тоники и энергетики', meta: '0,5–1 л', desc: 'Безалкогольные напитки и всё для домашних коктейлей.', price: 'от 65 ₽' },
     ];
 
-    let savedIds = new Set();
-    let currentCat = 'all';
-
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      const list = currentCat === 'all' ? products : products.filter(p => p.cat === currentCat);
-      grid.innerHTML = list.map(p => `
-        <div class="prod-card">
-          <div>
-            <div class="prod-top">
-              <span class="prod-emoji">${p.emoji}</span>
-              <span class="prod-tag ${p.tagGold ? 'gold' : ''}">${p.tag}</span>
-            </div>
-            <h3>${p.name}</h3>
-            <div class="prod-meta">${p.meta}</div>
-            <p class="prod-desc">${p.desc}</p>
+    let activeCat = 'all';
+    function renderMenu() {
+      const list = activeCat === 'all' ? items : items.filter(x => x.cat === activeCat);
+      document.getElementById('menuGrid').innerHTML = list.map(x => `
+        <div class="menu-item">
+          <div class="menu-row">
+            <span class="menu-name">${x.name}</span>
+            <span class="menu-price">${x.price}</span>
           </div>
-          <div class="prod-foot">
-            <span class="prod-price">${p.price}</span>
-            <button class="prod-save ${savedIds.has(p.id) ? 'saved' : ''}" onclick="toggleSave(${p.id})">
-              ${savedIds.has(p.id) ? '✓ В заметке' : '+ В заметку'}
-            </button>
-          </div>
+          <div class="menu-meta">${x.meta}</div>
+          <div class="menu-desc">${x.desc}</div>
         </div>
       `).join('');
     }
-
-    function toggleSave(id) {
-      if (savedIds.has(id)) savedIds.delete(id);
-      else savedIds.add(id);
-      renderCatalog();
-      updateToast();
-    }
-
-    function clearSaved() {
-      savedIds.clear();
-      renderCatalog();
-      updateToast();
-    }
-
-    function updateToast() {
-      const toast = document.getElementById('noteToast');
-      const txt = document.getElementById('noteText');
-      if (savedIds.size > 0) {
-        txt.textContent = `В заметке к визиту: ${savedIds.size} поз.`;
-        toast.classList.add('show');
-      } else {
-        toast.classList.remove('show');
-      }
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentCat = btn.dataset.cat;
-        renderCatalog();
+        activeCat = btn.dataset.cat;
+        renderMenu();
       });
     });
-    renderCatalog();
+    renderMenu();
 
-    // 5. Живые пивные пузырьки на Canvas
-    (function initBubbles() {
-      const canvas = document.getElementById('bubbles-canvas');
-      const ctx = canvas.getContext('2d');
-      let W, H;
-      const bubbles = [];
-
-      function resize() {
-        W = canvas.width = window.innerWidth;
-        H = canvas.height = window.innerHeight;
+    // Подбор по градусу
+    const moods = {
+      1: {
+        deg: '5°', sub: 'Спокойный вечер после работы',
+        label: 'Из холодильника Polair (+4 °C)',
+        title: 'Сибирский крафтовый IPA + вяленое мясо',
+        text: 'Охлаждённый хмелевой эль от пивоварен Иркутска и Томска. Мясные чипсы, сушёная рыба и копчёный сыр лежат прямо на соседнем стеллаже.',
+        pair: 'Крафт 0,5 л + закуска на выбор', price: 'от 310 ₽'
+      },
+      2: {
+        deg: '12°', sub: 'Ужин вдвоём или поход в гости',
+        label: 'Полка винотеки',
+        title: 'Сухое грузинское вино + выдержанный сыр',
+        text: 'Насыщенное красное или свежее белое 0,75 л. Продавцы подскажут бутылку под мясо, рыбу или десерт.',
+        pair: 'Вино 0,75 л + сыр и оливки', price: 'от 690 ₽'
+      },
+      3: {
+        deg: '28°', sub: 'Встреча с друзьями на выходных',
+        label: 'Сибирский характер',
+        title: 'Таёжная настойка на кедре и ягодах',
+        text: 'Мягкий вкус без резкого спирта — хорошо идёт и чистой из холодильника, и в стакане с тоником и льдом.',
+        pair: 'Настойка 0,5 л + тоник', price: 'от 540 ₽'
+      },
+      4: {
+        deg: '40°', sub: 'Праздник или серьёзный подарок',
+        label: 'Крепкая полка · ЕГАИС',
+        title: 'Выдержанный коньяк или виски + горький шоколад',
+        text: 'Классика выдержкой от 3 лет, все цены строго не ниже МРЦ 2026 года, каждая бутылка проверяется на кассе.',
+        pair: 'Коньяк / виски 0,5 л + шоколад', price: 'от 890 ₽'
       }
-      window.addEventListener('resize', resize);
-      resize();
-
-      for (let i = 0; i < 42; i++) {
-        bubbles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 1.5 + Math.random() * 4.5,
-          vy: 0.35 + Math.random() * 0.95,
-          vx: (Math.random() - 0.5) * 0.3,
-          a: 0.15 + Math.random() * 0.45
-        });
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, W, H);
-        for (const b of bubbles) {
-          b.y -= b.vy;
-          b.x += b.vx;
-          if (b.y < -10) {
-            b.y = H + 10;
-            b.x = Math.random() * W;
-          }
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 226, 153, ${b.a})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(tick);
-      }
-      tick();
-    })();
+    };
+    const degSlider = document.getElementById('degSlider');
+    degSlider.addEventListener('input', () => {
+      const m = moods[degSlider.value];
+      document.getElementById('degVal').textContent = m.deg;
+      document.getElementById('degSub').textContent = m.sub;
+      document.getElementById('outLabel').textContent = m.label;
+      document.getElementById('outTitle').textContent = m.title;
+      document.getElementById('outText').textContent = m.text;
+      document.getElementById('outPair').textContent = m.pair;
+      document.getElementById('outPrice').textContent = m.price;
+    });
   </script>
 </body>
 </html>
